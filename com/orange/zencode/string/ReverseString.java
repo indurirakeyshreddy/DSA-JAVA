@@ -13,7 +13,7 @@ public class ReverseString {
 			char temp = chars[left];
 			chars[left] = chars[right];
 			chars[right] = temp;
-			
+
 			left++;
 			right--;
 		}
@@ -23,20 +23,3 @@ public class ReverseString {
 	}
 
 }
-
-/*
-
-public class ReverseString {
-    public static void main(String[] args) {
-        String name = "Rakesh";
-        String reversed = "";
-
-        for (int i = name.length() - 1; i >= 0; i--) {
-            reversed = reversed + name.charAt(i);
-        }
-		
-        System.out.println(reversed);
-    }
-}
-
-*/

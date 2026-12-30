@@ -8,11 +8,16 @@ public class BalancedExpression {
 	private final List<Character> leftBrackets = Arrays.asList('(', '<', '[', '{');
 	private final List<Character> rightBrackets = Arrays.asList(')', '>', ']', '}');
 
-	public static void main(String[] args) {
-		var balancedExpression = new BalancedExpression();
-		String str = "[{1 + 2}]";
-		var result = balancedExpression.isBalanced(str);
-		System.out.println(result);
+	private boolean isLeftBracket(char ch) {
+		return leftBrackets.contains(ch);
+	}
+
+	private boolean isRightBracket(char ch) {
+		return rightBrackets.contains(ch);
+	}
+
+	private boolean bracketsNotMatch(char top, char ch) {
+		return leftBrackets.indexOf(top) != rightBrackets.indexOf(ch);
 	}
 
 	public boolean isBalanced(String input) {
@@ -33,16 +38,11 @@ public class BalancedExpression {
 		return stack.empty();
 	}
 
-	private boolean isLeftBracket(char ch) {
-		return leftBrackets.contains(ch);
-	}
-
-	private boolean isRightBracket(char ch) {
-		return rightBrackets.contains(ch);
-	}
-
-	private boolean bracketsNotMatch(char top, char ch) {
-		return leftBrackets.indexOf(top) != rightBrackets.indexOf(ch);
+	public static void main(String[] args) {
+		var balancedExpression = new BalancedExpression();
+		String str = "[{1 + 2}]";
+		var result = balancedExpression.isBalanced(str);
+		System.out.println(result);
 	}
 
 }

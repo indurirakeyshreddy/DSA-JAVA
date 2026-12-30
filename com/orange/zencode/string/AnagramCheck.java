@@ -5,21 +5,13 @@ import java.util.Map;
 
 public class AnagramCheck {
 
-	public static void main(String[] args) {
-		String first = "Dormitory";
-		String second = "Dirty room";
-
-		boolean result = areAnagram(first, second);
-		System.out.println("Are Anagrams: " + result);
-	}
-
 	public static boolean areAnagram(String first, String second) {
 		if (first == null || second == null) {
 			return false;
 		}
 
-		first = first.replaceAll("\\s", "").toLowerCase();
-		second = second.replaceAll("\\s", "").toLowerCase();
+		first = first.replaceAll("\\s+", "").toLowerCase();
+		second = second.replaceAll("\\s+", "").toLowerCase();
 
 		if (first.length() != second.length()) {
 			return false;
@@ -44,6 +36,14 @@ public class AnagramCheck {
 		}
 
 		return frequency.isEmpty();
+	}
+
+	public static void main(String[] args) {
+		String first = "Dormitory";
+		String second = "Dirty room";
+
+		boolean result = areAnagram(first, second);
+		System.out.println("Are Anagrams: " + result);
 	}
 
 }

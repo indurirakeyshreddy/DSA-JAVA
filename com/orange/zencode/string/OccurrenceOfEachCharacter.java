@@ -4,9 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class OccurrenceOfEachCharacter {
-	public static void main(String[] args) {
-		countCharacters("Rakesh Reddy");
-	}
 
 	public static void countCharacters(String str) {
 		if (str == null || str.isEmpty()) {
@@ -26,4 +23,7 @@ public class OccurrenceOfEachCharacter {
 		}
 	}
 
+	public static void main(String[] args) {
+		countCharacters("Rakesh Reddy");
+	}
 }

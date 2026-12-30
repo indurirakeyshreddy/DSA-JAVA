@@ -2,7 +2,7 @@ package com.orange.dsa.stacks;
 
 import java.util.Stack;
 
-public class JavaStack {
+public class BuiltInStack {
 	public static void main(String[] args) {
 		Stack<Integer> stack = new Stack<>();
 		

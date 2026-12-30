@@ -4,12 +4,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class FirstNonRepeatedChar {
-	public static void main(String[] args) {
-		String str = "Rakesh Reddy";
-		Character result = firstNonRepeatedChar(str);
-
-		System.out.println("First non-repeated character: " + result);
-	}
 
 	public static Character firstNonRepeatedChar(String str) {
 		if (str == null || str.isEmpty()) {
@@ -32,9 +26,17 @@ public class FirstNonRepeatedChar {
 				return entry.getKey();
 			}
 		}
+		
 		return null;
-
 	}
+	
+	public static void main(String[] args) {
+		String str = "Rakesh Reddy";
+		Character result = firstNonRepeatedChar(str);
+
+		System.out.println("First non-repeated character: " + result);
+	}
+	
 }
 
 

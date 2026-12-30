@@ -8,7 +8,7 @@ public class ArrayBuilder {
 		items = new int[size];
 	}
 
-	public void insert(int item) {
+	public void add(int item) {
 		if (items.length == count) {
 			int[] newItems = new int[count * 2];
 
@@ -21,7 +21,7 @@ public class ArrayBuilder {
 		items[count++] = item;
 	}
 
-	public void removeAt(int index) {
+	public void remove(int index) {
 		if (index < 0 || index >= count)
 			throw new IllegalArgumentException();
 
@@ -47,14 +47,14 @@ public class ArrayBuilder {
 	public static void main(String[] args) {
 		ArrayBuilder numbers = new ArrayBuilder(3);
 
-		numbers.insert(10);
-		numbers.insert(20);
-		numbers.insert(30);
-		numbers.insert(40);
+		numbers.add(10);
+		numbers.add(20);
+		numbers.add(30);
+		numbers.add(40);
 
 		numbers.print();
 
-		numbers.removeAt(1);
+		numbers.remove(1);
 
 		numbers.print();
 
