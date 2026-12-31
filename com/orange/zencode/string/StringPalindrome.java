@@ -13,13 +13,13 @@ public class StringPalindrome {
 
 		while (left < right) {
 
-			while (left < right && !Character.isLetterOrDigit(chars[left])) {
-				left++;
-			}
-
-			while (left < right && !Character.isLetterOrDigit(chars[right])) {
-				right--;
-			}
+//			while (left < right && !Character.isLetterOrDigit(chars[left])) {
+//				left++;
+//			}
+//
+//			while (left < right && !Character.isLetterOrDigit(chars[right])) {
+//				right--;
+//			}
 
 			if (chars[left] != chars[right]) {
 				return false;
