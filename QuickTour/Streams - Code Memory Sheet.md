@@ -12,6 +12,8 @@ List<Integer> oddNumbers = numbers.stream()
         .toList();
 ```
 
+To find both in one pass:
+
 ```java
 Map<Boolean, List<Integer>> result = numbers.stream()
         .collect(Collectors.partitioningBy(n -> n % 2 == 0));
@@ -31,6 +33,8 @@ int[] oddNumbers = Arrays.stream(numbers)
         .filter(n -> n % 2 != 0)
         .toArray();
 ```
+
+To collect the filtered values as an `Integer[]`:
 
 ```java
 Integer[] evenNumbers = Arrays.stream(numbers)
