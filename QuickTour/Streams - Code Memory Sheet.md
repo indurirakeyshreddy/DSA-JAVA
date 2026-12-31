@@ -1,9 +1,8 @@
-# Stream - Code Memory Sheet
+# Streams - Code Memory Sheet
 
-Quick recall: `source.stream() -> intermediate operations -> terminal operation`.
-`filter` keeps items, `map` transforms items, and `collect` builds a result.
+## Even and odd numbers from a `List<Integer>`
 
-## Even and odd numbers
+Filter into separate lists:
 
 ```java
 List<Integer> evenNumbers = numbers.stream()
@@ -15,19 +14,44 @@ List<Integer> oddNumbers = numbers.stream()
         .toList();
 ```
 
-To collect both groups in one pass:
+Or split into both groups in one pass with `partitioningBy`:
 
 ```java
 Map<Boolean, List<Integer>> result = numbers.stream()
         .collect(Collectors.partitioningBy(n -> n % 2 == 0));
 
-List<Integer> evens = result.get(true);
-List<Integer> odds = result.get(false);
+List<Integer> evenNumbers = result.get(true);
+List<Integer> oddNumbers = result.get(false);
 ```
+
+## Even and odd numbers from an `int[]`
+
+An `int[]` stream is an `IntStream`, so collect results as primitive arrays with `toArray()`:
+
+```java
+int[] evenNumbers = Arrays.stream(numbers)
+        .filter(n -> n % 2 == 0)
+        .toArray();
+
+int[] oddNumbers = Arrays.stream(numbers)
+        .filter(n -> n % 2 != 0)
+        .toArray();
+```
+
+To collect as `Integer[]` instead, box each `int` before creating the array:
+
+```java
+Integer[] evenNumbers = Arrays.stream(numbers)
+        .filter(n -> n % 2 == 0)
+        .boxed()
+        .toArray(Integer[]::new);
+```
+
+For readable array output, use `Arrays.toString(evenNumbers)`; printing an array directly shows its type/hash string.
 
 ## Find duplicates
 
-Remember: `Set.add` returns `false` if the item was already seen.
+Remember: `Set.add` returns `false` if the value was already seen.
 
 ```java
 Set<Integer> seen = new HashSet<>();
@@ -37,9 +61,18 @@ numbers.stream()
         .forEach(System.out::println);
 ```
 
+This prints a value for every repeated occurrence. To keep each duplicate value only once, add it to a second set:
+
+```java
+Set<Integer> duplicates = new HashSet<>();
+for (int n : numbers) {
+    if (!seen.add(n)) duplicates.add(n);
+}
+```
+
 ## Count each element
 
-Use `groupingBy` to make groups and `counting` to count each group.
+Use `groupingBy` to group equal values and `counting` to count each group.
 
 ```java
 Map<Integer, Long> frequency = numbers.stream()
@@ -51,7 +84,7 @@ Map<Integer, Long> frequency = numbers.stream()
 
 ## First repeated / non-repeated character
 
-Count with `LinkedHashMap` to preserve the characters' insertion order, then stream its entries.
+Count characters with `LinkedHashMap` so the first-seen order is kept. Stream the entries to find the answer:
 
 ```java
 Map<Character, Integer> frequency = new LinkedHashMap<>();
@@ -73,34 +106,34 @@ Character firstNonRepeated = frequency.entrySet().stream()
         .orElse(null);
 ```
 
-## Minimum and maximum
+## Minimum and maximum in a `List<Integer>`
 
-`min`/`max` return an `Optional` because the stream could be empty.
+Use `min`/`max`; each returns an `Optional` because the list might be empty.
 
 ```java
-Integer min = numbers.stream()
-        .min(Integer::compareTo)
-        .orElseThrow();
-
 Integer max = numbers.stream()
         .max(Integer::compareTo)
         .orElseThrow();
+
+Integer min = numbers.stream()
+        .min(Integer::compareTo)
+        .orElseThrow();
 ```
 
-For both at once:
+To get both in one traversal, convert to `IntStream` and use `summaryStatistics()`:
 
 ```java
 IntSummaryStatistics stats = numbers.stream()
         .mapToInt(Integer::intValue)
         .summaryStatistics();
 
-int min = stats.getMin();
 int max = stats.getMax();
+int min = stats.getMin();
 ```
 
 ## Second-highest distinct number
 
-Remember the order: remove duplicates, sort descending, skip the largest, take next.
+Remember: distinct -> descending sort -> skip largest -> take next.
 
 ```java
 Integer secondHighest = numbers.stream()
@@ -111,7 +144,7 @@ Integer secondHighest = numbers.stream()
         .orElse(null);
 ```
 
-For `int[]`, box primitive ints before using `Comparator`:
+For `int[]`, call `boxed()` before sorting with `Comparator`:
 
 ```java
 int secondHighest = Arrays.stream(arr)
@@ -120,13 +153,12 @@ int secondHighest = Arrays.stream(arr)
         .sorted(Comparator.reverseOrder())
         .skip(1)
         .findFirst()
-        .orElseThrow();
+        .orElseThrow(() -> new RuntimeException("Second largest does not exist"));
 ```
 
 ## Convert a list to a map
 
-`toMap(key, value, merge)` needs a merge rule if keys can repeat.
-Here the later employee replaces the earlier one for the same department.
+`toMap(key, value, merge)` needs a merge rule when keys repeat. Here the later employee replaces the earlier one for that department.
 
 ```java
 Map<String, Employee> byDepartment = employees.stream()
@@ -163,7 +195,7 @@ Map<String, Optional<Employee>> highestPaidByDepartment =
 
 ## Top 3 highest-paid employees
 
-Sort salary descending with `reversed()`, then `limit(3)`.
+Sort salary descending with `reversed()`, then keep the first three.
 
 ```java
 List<Employee> topThree = employees.stream()
@@ -174,7 +206,7 @@ List<Employee> topThree = employees.stream()
 
 ## Sort a map by value
 
-Stream the entries, sort with `Map.Entry.comparingByValue()`.
+Stream the entries and sort with `Map.Entry.comparingByValue()`.
 
 ```java
 map.entrySet().stream()
@@ -185,7 +217,7 @@ map.entrySet().stream()
 ## Interview reminders
 
 - `distinct()` removes duplicates before sorting or selecting ranks.
-- `skip(1).findFirst()` gets the second item after sorting.
+- `skip(1).findFirst()` gets the second item after sorting; handle the case where it does not exist.
 - `findFirst()` returns an `Optional`; choose `orElse(...)` or `orElseThrow()` deliberately.
-- `groupingBy` groups items; `partitioningBy` splits them into `true`/`false` groups.
-- For primitive `int` streams, use `boxed()` when the next operation needs `Integer` objects.
+- `groupingBy` groups values; `partitioningBy` splits them into `true`/`false` groups.
+- Primitive arrays use primitive streams; use `boxed()` when an operation needs `Integer` values.
