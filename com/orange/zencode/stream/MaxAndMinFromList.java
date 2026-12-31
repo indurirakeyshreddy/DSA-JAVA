@@ -2,7 +2,7 @@ package com.orange.zencode.stream;
 
 import java.util.List;
 
-public class FindMaxAndMinFromList {
+public class MaxAndMinFromList {
 
 	public static void main(String[] args) {
 

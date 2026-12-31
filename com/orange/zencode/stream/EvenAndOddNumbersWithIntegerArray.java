@@ -2,7 +2,7 @@ package com.orange.zencode.stream;
 
 import java.util.Arrays;
 
-public class FindEvenAndOddNumbersWithIntegerArray {
+public class EvenAndOddNumbersWithIntegerArray {
 
 	public static void main(String[] args) {
 

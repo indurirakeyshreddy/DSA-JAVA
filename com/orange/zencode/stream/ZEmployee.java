@@ -1,12 +1,12 @@
 package com.orange.zencode.stream;
 
-public class Employee {
+public class ZEmployee {
 
     private String name;
     private String department;
     private double salary;
 
-    public Employee(String name, String department, double salary) {
+    public ZEmployee(String name, String department, double salary) {
         this.name = name;
         this.department = department;
         this.salary = salary;

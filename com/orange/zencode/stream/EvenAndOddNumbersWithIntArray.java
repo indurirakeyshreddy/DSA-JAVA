@@ -2,7 +2,7 @@ package com.orange.zencode.stream;
 
 import java.util.Arrays;
 
-public class FindEvenAndOddNumbersWithIntArray {
+public class EvenAndOddNumbersWithIntArray {
 
 	public static void main(String[] args) {
 		int[] numbers = { 10, 25, 30, 15, 40, 55, 20 };

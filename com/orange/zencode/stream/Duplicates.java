@@ -2,7 +2,7 @@ package com.orange.zencode.stream;
 
 import java.util.*;
 
-public class FindDuplicates {
+public class Duplicates {
 	public static void main(String[] args) {
 
 		List<Integer> numbers = Arrays.asList(10, 20, 30, 20, 40, 10, 50);

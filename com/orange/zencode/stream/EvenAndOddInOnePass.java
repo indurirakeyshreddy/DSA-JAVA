@@ -3,7 +3,7 @@ package com.orange.zencode.stream;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class FindEvenAndOddInOnePass {
+public class EvenAndOddInOnePass {
 
     public static void main(String[] args) {
 

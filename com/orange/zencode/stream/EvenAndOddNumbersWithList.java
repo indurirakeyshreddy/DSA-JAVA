@@ -2,7 +2,7 @@ package com.orange.zencode.stream;
 
 import java.util.List;
 
-public class FindEvenAndOddNumbersWithList {
+public class EvenAndOddNumbersWithList {
 
 	public static void main(String[] args) {
 		List<Integer> numbers = List.of(10, 25, 30, 15, 40, 55, 20);
