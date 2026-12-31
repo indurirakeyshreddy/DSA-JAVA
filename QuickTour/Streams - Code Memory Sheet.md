@@ -2,8 +2,6 @@
 
 ## Even and odd numbers from a `List<Integer>`
 
-Filter into separate lists:
-
 ```java
 List<Integer> evenNumbers = numbers.stream()
         .filter(n -> n % 2 == 0)
@@ -13,8 +11,6 @@ List<Integer> oddNumbers = numbers.stream()
         .filter(n -> n % 2 != 0)
         .toList();
 ```
-
-Or split into both groups in one pass with `partitioningBy`:
 
 ```java
 Map<Boolean, List<Integer>> result = numbers.stream()
@@ -26,8 +22,6 @@ List<Integer> oddNumbers = result.get(false);
 
 ## Even and odd numbers from an `int[]`
 
-An `int[]` stream is an `IntStream`, so collect results as primitive arrays with `toArray()`:
-
 ```java
 int[] evenNumbers = Arrays.stream(numbers)
         .filter(n -> n % 2 == 0)
@@ -38,8 +32,6 @@ int[] oddNumbers = Arrays.stream(numbers)
         .toArray();
 ```
 
-To collect as `Integer[]` instead, box each `int` before creating the array:
-
 ```java
 Integer[] evenNumbers = Arrays.stream(numbers)
         .filter(n -> n % 2 == 0)
@@ -47,32 +39,18 @@ Integer[] evenNumbers = Arrays.stream(numbers)
         .toArray(Integer[]::new);
 ```
 
-For readable array output, use `Arrays.toString(evenNumbers)`; printing an array directly shows its type/hash string.
-
 ## Find duplicates
-
-Remember: `Set.add` returns `false` if the value was already seen.
 
 ```java
 Set<Integer> seen = new HashSet<>();
 
 numbers.stream()
         .filter(n -> !seen.add(n))
+        .distinct()
         .forEach(System.out::println);
 ```
 
-This prints a value for every repeated occurrence. To keep each duplicate value only once, add it to a second set:
-
-```java
-Set<Integer> duplicates = new HashSet<>();
-for (int n : numbers) {
-    if (!seen.add(n)) duplicates.add(n);
-}
-```
-
 ## Count each element
-
-Use `groupingBy` to group equal values and `counting` to count each group.
 
 ```java
 Map<Integer, Long> frequency = numbers.stream()
@@ -83,8 +61,6 @@ Map<Integer, Long> frequency = numbers.stream()
 ```
 
 ## First repeated / non-repeated character
-
-Count characters with `LinkedHashMap` so the first-seen order is kept. Stream the entries to find the answer:
 
 ```java
 Map<Character, Integer> frequency = new LinkedHashMap<>();
@@ -108,8 +84,6 @@ Character firstNonRepeated = frequency.entrySet().stream()
 
 ## Minimum and maximum in a `List<Integer>`
 
-Use `min`/`max`; each returns an `Optional` because the list might be empty.
-
 ```java
 Integer max = numbers.stream()
         .max(Integer::compareTo)
@@ -119,8 +93,6 @@ Integer min = numbers.stream()
         .min(Integer::compareTo)
         .orElseThrow();
 ```
-
-To get both in one traversal, convert to `IntStream` and use `summaryStatistics()`:
 
 ```java
 IntSummaryStatistics stats = numbers.stream()
@@ -133,8 +105,6 @@ int min = stats.getMin();
 
 ## Second-highest distinct number
 
-Remember: distinct -> descending sort -> skip largest -> take next.
-
 ```java
 Integer secondHighest = numbers.stream()
         .distinct()
@@ -143,8 +113,6 @@ Integer secondHighest = numbers.stream()
         .findFirst()
         .orElse(null);
 ```
-
-For `int[]`, call `boxed()` before sorting with `Comparator`:
 
 ```java
 int secondHighest = Arrays.stream(arr)
@@ -158,8 +126,6 @@ int secondHighest = Arrays.stream(arr)
 
 ## Convert a list to a map
 
-`toMap(key, value, merge)` needs a merge rule when keys repeat. Here the later employee replaces the earlier one for that department.
-
 ```java
 Map<String, Employee> byDepartment = employees.stream()
         .collect(Collectors.toMap(
@@ -171,16 +137,12 @@ Map<String, Employee> byDepartment = employees.stream()
 
 ## Group employees by department
 
-`groupingBy` makes each department key map to a list of employees.
-
 ```java
 Map<String, List<Employee>> byDepartment = employees.stream()
         .collect(Collectors.groupingBy(Employee::getDepartment));
 ```
 
 ## Highest-paid employee in each department
-
-Group by department, then find the maximum salary in each group.
 
 ```java
 Map<String, Optional<Employee>> highestPaidByDepartment =
@@ -195,8 +157,6 @@ Map<String, Optional<Employee>> highestPaidByDepartment =
 
 ## Top 3 highest-paid employees
 
-Sort salary descending with `reversed()`, then keep the first three.
-
 ```java
 List<Employee> topThree = employees.stream()
         .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
@@ -206,18 +166,20 @@ List<Employee> topThree = employees.stream()
 
 ## Sort a map by value
 
-Stream the entries and sort with `Map.Entry.comparingByValue()`.
-
 ```java
 map.entrySet().stream()
         .sorted(Map.Entry.comparingByValue())
         .forEach(System.out::println);
 ```
 
-## Interview reminders
+## Interview Reminders
 
-- `distinct()` removes duplicates before sorting or selecting ranks.
-- `skip(1).findFirst()` gets the second item after sorting; handle the case where it does not exist.
-- `findFirst()` returns an `Optional`; choose `orElse(...)` or `orElseThrow()` deliberately.
-- `groupingBy` groups values; `partitioningBy` splits them into `true`/`false` groups.
-- Primitive arrays use primitive streams; use `boxed()` when an operation needs `Integer` values.
+- `filter` keeps matching elements; `toList()` collects them.
+- `partitioningBy` splits values into `true`/`false` groups; `groupingBy` groups by a key.
+- `Set.add(value)` returns `false` for an already-seen value. To print duplicate values only once, add `.distinct()`.
+- `LinkedHashMap` preserves insertion order; this lets the character stream find the first match. The examples skip whitespace.
+- `min`, `max`, and `findFirst` return `Optional`; decide how to handle an empty result.
+- Use `distinct().sorted(descending).skip(1).findFirst()` for the second-highest distinct value.
+- `toMap` needs a merge function when keys may repeat; `(earlier, later) -> later` keeps the later value.
+- For `int[]`, `Arrays.stream` creates an `IntStream`; use `boxed()` for object operations, and `Arrays.toString(array)` to print arrays.
+- `summaryStatistics()` gets min and max together in one traversal.

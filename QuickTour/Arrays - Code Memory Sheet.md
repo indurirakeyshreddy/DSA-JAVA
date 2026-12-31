@@ -1,10 +1,6 @@
 # Arrays - Code Memory Sheet
 
-Quick recall: identify whether the problem needs a scan, two pointers, a lookup set/map, or a running sum.
-
 ## Two Sum
-
-Remember: for each number, look for `target - current` among earlier numbers.
 
 ```java
 Map<Integer, Integer> indexes = new HashMap<>();
@@ -19,11 +15,7 @@ for (int i = 0; i < arr.length; i++) {
 }
 ```
 
-Time: `O(n)` average; space: `O(n)`. Store only after checking so an element is not paired with itself.
-
 ## Second-largest distinct value
-
-Remember: when a new largest appears, push the old largest down to second place.
 
 ```java
 int largest = Integer.MIN_VALUE;
@@ -39,11 +31,7 @@ for (int num : arr) {
 }
 ```
 
-This follows the folder's `Integer.MIN_VALUE` sentinel approach; if that value can occur in input, use a separate `foundSecond` flag instead of treating the sentinel as "not found."
-
 ## Move zeros to the end
-
-Remember: copy nonzeros forward, then fill the rest with zeroes. This keeps nonzero order.
 
 ```java
 int index = 0;
@@ -59,11 +47,7 @@ while (index < arr.length) {
 }
 ```
 
-Time: `O(n)`; extra space: `O(1)`.
-
 ## Missing number from 1 to n
-
-Assumption: values are from `1` through `n`, with exactly one missing.
 
 ```java
 int n = arr.length + 1;
@@ -77,8 +61,6 @@ int missing = expectedSum - actualSum;
 ```
 
 ## Merge two sorted arrays
-
-Remember: compare the current elements, append the smaller, then copy whichever array remains.
 
 ```java
 int[] result = new int[arr1.length + arr2.length];
@@ -95,11 +77,7 @@ while (i < arr1.length) result[k++] = arr1[i++];
 while (j < arr2.length) result[k++] = arr2[j++];
 ```
 
-Time: `O(n + m)`; result space: `O(n + m)`.
-
 ## Maximum subarray sum - Kadane's algorithm
-
-Remember: at each value, either start fresh or extend the current subarray.
 
 ```java
 int currentSum = arr[0];
@@ -111,11 +89,7 @@ for (int i = 1; i < arr.length; i++) {
 }
 ```
 
-Initialize from `arr[0]` so all-negative arrays work. Time: `O(n)`; extra space: `O(1)`.
-
 ## Find duplicate values
-
-Remember: `Set.add` is `false` when the number was already present.
 
 ```java
 Set<Integer> seen = new HashSet<>();
@@ -128,11 +102,7 @@ for (int num : arr) {
 }
 ```
 
-`duplicates` contains each repeated value once. Time: `O(n)` average; space: `O(n)`.
-
 ## Bubble sort
-
-Remember: compare neighbors and swap out-of-order values; after each pass, the largest remaining value is at the end.
 
 ```java
 for (int i = 0; i < array.length; i++) {
@@ -149,10 +119,14 @@ for (int i = 0; i < array.length; i++) {
 }
 ```
 
-Best case: `O(n)` with the early exit; average/worst: `O(n^2)`; extra space: `O(1)`.
-
-## Interview reminders
+## Interview Reminders
 
 - Check edge cases: empty/short arrays, duplicate values, all-negative values, and no valid answer.
-- State assumptions clearly, especially the expected range for the missing-number formula.
-- For two-pointer merge, both input arrays must already be sorted.
+- Two Sum: check for `target - current` before storing the current number; average `O(n)` time, `O(n)` space.
+- Second largest: ignore duplicates; the `Integer.MIN_VALUE` sentinel is ambiguous if it can be an input value.
+- Move zeros: copying nonzeros forward preserves their order; `O(n)` time and `O(1)` extra space.
+- Missing-number formula assumes values are `1..n` with exactly one missing; beware integer overflow for large `n`.
+- Merge: both arrays must already be sorted; `O(n + m)` time and result space.
+- Kadane: initialize from `arr[0]` so all-negative input works; array must be non-empty.
+- Duplicate set: `Set.add` returns `false` for a repeated value; `duplicates` stores each repeated value once.
+- Bubble sort swaps adjacent out-of-order values; early exit gives best-case `O(n)`, average/worst `O(n^2)`, `O(1)` extra space.
