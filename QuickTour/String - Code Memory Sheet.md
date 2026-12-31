@@ -59,8 +59,6 @@ for (int right = 0; right < str.length(); right++) {
 return maxLength;
 ```
 
-Remember: duplicate -> left = previous index + 1.
-
 ## LongestCommonPrefix
 
 ```java
