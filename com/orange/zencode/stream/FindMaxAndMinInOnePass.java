@@ -3,7 +3,7 @@ package com.orange.zencode.stream;
 import java.util.List;
 import java.util.IntSummaryStatistics;
 
-public class FindMaxAndMin {
+public class FindMaxAndMinInOnePass {
 
     public static void main(String[] args) {
 
@@ -16,4 +16,5 @@ public class FindMaxAndMin {
         System.out.println("Maximum: " + stats.getMax());
         System.out.println("Minimum: " + stats.getMin());
     }
+    
 }

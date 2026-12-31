@@ -25,4 +25,5 @@ public class Top3HighestPaidEmployees {
 
         result.forEach(System.out::println);
     }
+    
 }
