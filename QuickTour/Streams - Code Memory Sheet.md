@@ -59,9 +59,7 @@ numbers.stream()
 ```java
 Map<Integer, Long> frequency = numbers.stream()
         .collect(Collectors.groupingBy(
-                n -> n,
-                Collectors.counting()
-        ));
+                n -> n, Collectors.counting()));
 ```
 
 ## First repeated / non-repeated character
@@ -69,7 +67,6 @@ Map<Integer, Long> frequency = numbers.stream()
 ```java
 Map<Character, Integer> frequency = new LinkedHashMap<>();
 for (char ch : str.toCharArray()) {
-    if (Character.isWhitespace(ch)) continue;
     frequency.put(ch, frequency.getOrDefault(ch, 0) + 1);
 }
 
