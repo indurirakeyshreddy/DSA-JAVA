@@ -6,7 +6,6 @@ import java.util.stream.Collectors;
 public class GroupEmployeesByDepartment {
 
     public static void main(String[] args) {
-
         List<ZEmployee> employees = Arrays.asList(
             new ZEmployee("Rakesh", "IT", 80000),
             new ZEmployee("Kiran", "IT", 90000),
@@ -16,15 +15,12 @@ public class GroupEmployeesByDepartment {
             new ZEmployee("Smith", "Finance", 85000)
         );
 
-        Map<String, List<ZEmployee>> result =
-            employees.stream()
+        Map<String, List<ZEmployee>> result = employees.stream()
                 .collect(Collectors.groupingBy(
-                    ZEmployee::getDepartment
-                ));
+                			ZEmployee::getDepartment));
 
         result.forEach((department, employeeList) ->
-            System.out.println(department + " : " + employeeList)
-        );
+            System.out.println(department + " : " + employeeList));
     }
-    
+
 }

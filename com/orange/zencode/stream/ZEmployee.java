@@ -1,7 +1,6 @@
 package com.orange.zencode.stream;
 
 public class ZEmployee {
-
     private String name;
     private String department;
     private double salary;
@@ -26,6 +25,7 @@ public class ZEmployee {
 
     @Override
     public String toString() {
-        return name;
+        return name + " = " + department + " = " + salary;
     }
+    
 }

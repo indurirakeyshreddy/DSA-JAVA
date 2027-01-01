@@ -3,17 +3,16 @@ package com.orange.zencode.stream;
 import java.util.Arrays;
 import java.util.Comparator;
 
-public class SecondHighestFromArrayOfNumbers {
+public class SecondHighestFromArray {
 	public static void main(String[] args) {
-		int[] arr = { 10, 25, 5, 40, 30 };
+		int[] array = { 10, 25, 5, 40, 30 };
 
-		int secondLargest = Arrays
-				.stream(arr)
+		int secondLargest = Arrays.stream(array)
 				.distinct()
 				.boxed()
 				.sorted(Comparator.reverseOrder())
 				.skip(1).findFirst()
-				.orElseThrow(() -> new RuntimeException("Second largest does not exist"));
+				.orElseThrow();
 
 		System.out.println("Second largest: " + secondLargest);
 	}
