@@ -22,6 +22,20 @@ List<Integer> evenNumbers = result.get(true);
 List<Integer> oddNumbers = result.get(false);
 ```
 
+To collect the filtered values as an `int[]`:
+
+```java
+int[] evenNumbers = numbers.stream()
+        .filter(n -> n % 2 == 0)
+        .mapToInt(Integer::intValue)
+        .toArray();
+
+int[] oddNumbers = numbers.stream()
+        .filter(n -> n % 2 != 0)
+        .mapToInt(Integer::intValue)
+        .toArray();
+```
+
 ## Even and odd numbers from an `int[]`
 
 ```java
@@ -62,6 +76,26 @@ Map<Integer, Long> frequency = numbers.stream()
                 n -> n, Collectors.counting()));
 ```
 
+## First repeated / non-repeated element
+
+```java
+Map<Integer, Long> frequency = numbers.stream()
+        .collect(Collectors.groupingBy(
+                n -> n, Collectors.counting()));
+
+Integer firstRepeated = frequency.entrySet().stream()
+        .filter(entry -> entry.getValue() > 1)
+        .map(Map.Entry::getKey)
+        .findFirst()
+        .orElse(-1);
+
+Integer firstNonRepeated = frequency.entrySet().stream()
+        .filter(entry -> entry.getValue() == 1)
+        .map(Map.Entry::getKey)
+        .findFirst()
+        .orElse(-1);
+```
+
 ## First repeated / non-repeated character
 
 ```java
@@ -96,6 +130,8 @@ Integer min = numbers.stream()
         .orElseThrow();
 ```
 
+To find both in one pass:
+
 ```java
 IntSummaryStatistics stats = numbers.stream()
         .mapToInt(Integer::intValue)
@@ -123,7 +159,7 @@ int secondHighest = Arrays.stream(arr)
         .sorted(Comparator.reverseOrder())
         .skip(1)
         .findFirst()
-        .orElseThrow(() -> new RuntimeException("Second largest does not exist"));
+        .orElseThrow();
 ```
 
 ## Convert a list to a map
@@ -169,9 +205,35 @@ List<Employee> topThree = employees.stream()
 ## Sort a map by value
 
 ```java
+System.out.println("Ascending Order:");
 map.entrySet().stream()
         .sorted(Map.Entry.comparingByValue())
         .forEach(System.out::println);
+
+System.out.println("\nDescending order:");
+map.entrySet().stream()
+        .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+        .forEach(System.out::println);
+```
+
+To preserve the sorted entry order in a new map:
+
+```java
+Map<Integer, String> ascendingMap = map.entrySet().stream()
+        .sorted(Map.Entry.comparingByValue())
+        .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (earlier, later) -> earlier,
+                LinkedHashMap::new));
+
+Map<Integer, String> descendingMap = map.entrySet().stream()
+        .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+        .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (earlier, later) -> earlier,
+                LinkedHashMap::new));
 ```
 
 ## Interview Reminders
@@ -179,9 +241,13 @@ map.entrySet().stream()
 - `filter` keeps matching elements; `toList()` collects them.
 - `partitioningBy` splits values into `true`/`false` groups; `groupingBy` groups by a key.
 - `Set.add(value)` returns `false` for an already-seen value. To print duplicate values only once, add `.distinct()`.
-- `LinkedHashMap` preserves insertion order; this lets the character stream find the first match. The examples skip whitespace.
+- `LinkedHashMap` preserves insertion order; this lets the character stream find the first match.
+- Use `mapToInt(Integer::intValue).toArray()` to collect a filtered `List<Integer>` directly into an `int[]`.
+- `groupingBy(n -> n, counting())` can find the first repeated or non-repeated element through frequency filters.
 - `min`, `max`, and `findFirst` return `Optional`; decide how to handle an empty result.
 - Use `distinct().sorted(descending).skip(1).findFirst()` for the second-highest distinct value.
 - `toMap` needs a merge function when keys may repeat; `(earlier, later) -> later` keeps the later value.
+- Use `Comparator.reverseOrder()` with `Map.Entry.comparingByValue()` for descending value order.
+- Use `Collectors.toMap(..., LinkedHashMap::new)` to preserve sorted entry order in a new map.
 - For `int[]`, `Arrays.stream` creates an `IntStream`; use `boxed()` for object operations, and `Arrays.toString(array)` to print arrays.
 - `summaryStatistics()` gets min and max together in one traversal.
